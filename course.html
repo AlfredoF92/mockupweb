@@ -10,15 +10,30 @@
   <body>
     <header class="site-header">
       <div class="container nav-wrap">
-        <a class="brand" href="index.html" aria-label="Vai alla home">
+        <a class="brand" href="index.html" aria-label="CESVIP Lombardia - Home">
           <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" />
         </a>
-        <nav class="main-nav">
+        <nav class="main-nav" aria-label="Navigazione principale">
           <a href="index.html">Home</a>
-          <a href="courses.html">Corsi</a>
-          <a href="trova-lavoro.html">Trova lavoro</a>
+          <a href="courses-aziende.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Corsi Aziende
+          </a>
+          <a href="courses-persone.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Corsi Persone
+          </a>
+          <a href="trova-lavoro.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Trova lavoro
+          </a>
+          <a href="index.html#chi-siamo">Chi siamo</a>
+          <a href="index.html#sedi">Sedi</a>
           <a href="index.html#contatti">Contatti</a>
         </nav>
+        <button class="nav-burger" aria-label="Apri menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </header>
 
@@ -127,9 +142,29 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" class="footer-logo" />
-        <p>© 2026 CESVIP Lombardia — Ente accreditato Regione Lombardia n° 8</p>
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" class="footer-logo" />
+          <p>CE.SVI.P Lombardia è attivo dal 1996 nel supporto a imprese e persone nel territorio lombardo.</p>
+          <p class="footer-small">Ente accreditato Albo Servizi formativi Regione Lombardia n° 8 · Albo Servizi per il lavoro n° 6</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigazione footer">
+          <h4>Corsi &amp; Lavoro</h4>
+          <a href="courses-aziende.html">Corsi per aziende</a>
+          <a href="courses-persone.html">Corsi per persone</a>
+          <a href="trova-lavoro.html">Trova lavoro</a>
+          <a href="courses.html">Tutti i corsi</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Informazioni">
+          <h4>Informazioni</h4>
+          <a href="index.html#chi-siamo">Chi siamo</a>
+          <a href="index.html#qualita">Qualità</a>
+          <a href="index.html#sedi">Le nostre sedi</a>
+          <a href="index.html#contatti">Contattaci</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2026 CE.SVI.P Lombardia — Certificato UNI EN ISO 9001:2015</p>
       </div>
     </footer>
 
