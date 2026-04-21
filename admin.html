@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pannello Amministratore — CESVIP Lombardia</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="admin-wp">
+
+    <!-- ══════════════════════════════════════
+         SIDEBAR
+    ══════════════════════════════════════ -->
+    <aside class="wp-sidebar" id="wpSidebar">
+      <div class="wp-sidebar-brand">
+        <img src="assets/logo-cesvip.png" alt="CESVIP Lombardia" />
+        <span>Amministrazione</span>
+      </div>
+
+      <nav class="wp-nav" aria-label="Menu amministratore">
+
+        <button class="admin-nav-item" data-view="dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+
+        <div class="wp-nav-group">Formazione</div>
+
+        <button class="admin-nav-item" data-view="corsi-aziendali">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Corsi Aziendali
+        </button>
+
+        <button class="admin-nav-item" data-view="corsi-persone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Corsi Persone
+        </button>
+
+        <div class="wp-nav-group">Lavoro</div>
+
+        <button class="admin-nav-item" data-view="annunci-lavoro">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Annunci di Lavoro
+        </button>
+
+      </nav>
+
+      <div class="wp-sidebar-footer">
+        <a href="index.html" target="_blank" class="wp-site-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Vai al sito pubblico
+        </a>
+      </div>
+    </aside>
+
+    <!-- ══════════════════════════════════════
+         MAIN WRAPPER
+    ══════════════════════════════════════ -->
+    <div class="wp-main" id="wpMain">
+
+      <!-- Top bar -->
+      <header class="wp-topbar">
+        <div class="wp-topbar-left">
+          <button class="wp-menu-toggle" id="adminMenuToggle" aria-label="Apri menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="wp-topbar-title" id="adminPageTitle">Dashboard</h1>
+        </div>
+        <div class="wp-topbar-right">
+          <span class="wp-topbar-date" id="adminTimestamp"></span>
+          <div class="wp-topbar-user">
+            <div class="wp-user-avatar">A</div>
+            <span>Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="wp-content" id="adminContent" aria-live="polite"></main>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         MODAL
+    ══════════════════════════════════════ -->
+    <div id="adminModal" class="admin-modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="admin-modal-dialog">
+        <div id="adminModalInner"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCRIPTS
+    ══════════════════════════════════════ -->
+    <script src="script.js"></script>
+    <script>
+    /* ══════════════════════════════════════════════
+       CESVIP ADMIN APP
+       Depends on global: courses, jobs, SEDI,
+         getCandidature, deleteCandidatura,
+         seedDemoData,
+         getIscrizioni, saveIscrizione, deleteIscrizione,
+         getExtraCourses, saveExtraCourse, deleteExtraCourse,
+         getAllCourses, seedIscrizioniDemo
+       (all exported by script.js)
+    ══════════════════════════════════════════════ */
+
+    /* ── State ── */
+    let currentView = "dashboard";
+    let expandedId   = null;  // expanded row in corsi/annunci tables
+
+    /* ── Routing ── */
+    const PAGE_TITLES = {
+      dashboard:        "Dashboard",
+      "corsi-aziendali": "Corsi Aziendali",
+      "corsi-persone":   "Corsi Persone",
+      "annunci-lavoro":  "Annunci di Lavoro",
+    };
+
+    function navigate(view) {
+      currentView = view;
+      expandedId  = null;
+
+      document.querySelectorAll(".admin-nav-item").forEach((el) =>
+        el.classList.toggle("active", el.dataset.view === view)
+      );
+      document.getElementById("adminPageTitle").textContent = PAGE_TITLES[view] || view;
+      renderCurrentView();
+
+      /* close sidebar on mobile */
+      document.getElementById("wpSidebar")?.classList.remove("open");
+    }
+
+    function renderCurrentView() {
+      const el = document.getElementById("adminContent");
+      switch (currentView) {
+        case "dashboard":         renderDashboard(el);              break;
+        case "corsi-aziendali":   renderCorsiView(el, "aziende");   break;
+        case "corsi-persone":     renderCorsiView(el, "persone");   break;
+        case "annunci-lavoro":    renderAnnunciView(el);            break;
+      }
+    }
+
+    /* ── Utilities ── */
+    function fmtDate(ts) {
+      return new Date(ts).toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
+    }
+    function fmtDT(ts) {
+      return new Date(ts).toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function seedAll() {
+      seedDemoData();
+      seedIscrizioniDemo();
+      renderCurrentView();
+    }
+
+    /* ════════════════════════════════════════
+       DASHBOARD
+    ════════════════════════════════════════ */
+    function renderDashboard(el) {
+      const allIscrizioni  = getIscrizioni();
+      const allCandidature = getCandidature();
+      const allCoursesList = getAllCourses();
+
+      let totIscrizioni = 0;
+      allCoursesList.forEach((c) => { totIscrizioni += (allIscrizioni[c.id] || []).length; });
+      let totCandidature = 0;
+      jobs.forEach((j) => { totCandidature += (allCandidature[j.id] || []).length; });
+
+      /* recent activity */
+      const recentAll = [];
+      allCoursesList.forEach((c) =>
+        (allIscrizioni[c.id] || []).forEach((i) => recentAll.push({ ...i, _label: c.title, _type: "corso" }))
+      );
+      jobs.forEach((j) =>
+        (allCandidature[j.id] || []).forEach((c) => recentAll.push({ ...c, _label: j.title, _type: "lavoro" }))
+      );
+      recentAll.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      const recent = recentAll.slice(0, 10);
+
+      el.innerHTML = `
+        <div class="wp-page-header">
+          <div>
+            <h2 class="wp-page-title">Dashboard</h2>
+            <p class="wp-page-sub">Panoramica attività CESVIP Lombardia</p>
+          </div>
+          <button class="admin-btn admin-btn--outline" onclick="seedAll()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Carica dati demo
+          </button>
+        </div>
+
+        <div class="wp-kpi-grid">
+          <div class="wp-kpi wp-kpi--blue" onclick="navigate('corsi-aziendali')" role="button" tabindex="0">
+            <div class="wp-kpi-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div class="wp-kpi-body">
+              <div class="wp-kpi-value">${allCoursesList.length}</div>
+              <div class="wp-kpi-label">Corsi attivi</div>
+            </div>
+          </div>
+          <div class="wp-kpi wp-kpi--green" onclick="navigate('corsi-aziendali')" role="button" tabindex="0">
+            <div class="wp-kpi-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="wp-kpi-body">
+              <div class="wp-kpi-value">${totIscrizioni}</div>
+              <div class="wp-kpi-label">Iscrizioni ai corsi</div>
+            </div>
+          </div>
+          <div class="wp-kpi wp-kpi--teal" onclick="navigate('annunci-lavoro')" role="button" tabindex="0">
+            <div class="wp-kpi-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="wp-kpi-body">
+              <div class="wp-kpi-value">${jobs.length}</div>
+              <div class="wp-kpi-label">Annunci di lavoro</div>
+            </div>
+          </div>
+          <div class="wp-kpi wp-kpi--red" onclick="navigate('annunci-lavoro')" role="button" tabindex="0">
+            <div class="wp-kpi-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div class="wp-kpi-body">
+              <div class="wp-kpi-value">${totCandidature}</div>
+              <div class="wp-kpi-label">Candidature lavoro</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wp-card">
+          <div class="wp-card-header">
+            <h3 class="wp-card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Attività recente
+            </h3>
+          </div>
+          <div class="wp-card-body">
+            ${recent.length === 0
+              ? `<div class="wp-empty">
+                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                   <p>Nessuna attività ancora. <button class="wp-inline-btn" onclick="seedAll()">Carica dati demo →</button></p>
+                 </div>`
+              : `<div class="wp-table-wrap">
+                   <table class="wp-table">
+                     <thead><tr>
+                       <th>Persona</th>
+                       <th>Tipo attività</th>
+                       <th>Titolo</th>
+                       <th>Data</th>
+                     </tr></thead>
+                     <tbody>
+                       ${recent.map((r) => `<tr>
+                         <td>
+                           <div class="wp-td-name">${r.nome} ${r.cognome}</div>
+                           <div class="wp-td-sub">${r.email}</div>
+                         </td>
+                         <td>
+                           <span class="wp-badge ${r._type === "corso" ? "wp-badge--blue" : "wp-badge--green"}">
+                             ${r._type === "corso" ? "Iscrizione corso" : "Candidatura lavoro"}
+                           </span>
+                         </td>
+                         <td class="wp-td-ellipsis" title="${r._label}">${r._label}</td>
+                         <td class="wp-td-muted">${fmtDT(r.timestamp)}</td>
+                       </tr>`).join("")}
+                     </tbody>
+                   </table>
+                 </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    /* ════════════════════════════════════════
+       CORSI VIEW (Aziendali / Persone)
+    ════════════════════════════════════════ */
+    /* ── helper: build <option> list ── */
+    function buildOptions(values, selectedVal, allLabel) {
+      return `<option value="">${allLabel}</option>` +
+        values.map((v) => `<option value="${v}" ${selectedVal === v ? "selected" : ""}>${v}</option>`).join("");
+    }
+
+    /* ── update results counter + reset button visibility ── */
+    function updateCorsiMeta(count, total, f, prefix) {
+      const el = document.getElementById(`${prefix}ResultsCount`);
+      const btn = document.getElementById(`${prefix}Reset`);
+      if (el)  el.textContent = `${count} di ${total} corsi`;
+      const active = Object.values(f).filter(Boolean).length;
+      if (btn) { btn.classList.toggle("wp-reset-btn--active", active > 0); btn.querySelector(".wp-reset-count").textContent = active > 0 ? ` (${active})` : ""; }
+    }
+
+    /* ── render a pill group ── */
+    function pillGroup(label, icon, items, groupKey, activeVal) {
+      const pills = items.map((v) =>
+        `<button class="wp-pill ${activeVal === v ? "wp-pill--active" : ""}" data-group="${groupKey}" data-val="${v}">${v}</button>`
+      ).join("");
+      return `
+        <div class="wp-pill-group">
+          <span class="wp-pill-group-label">${icon ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${icon}</svg>` : ""}${label}</span>
+          <div class="wp-pills">${pills}</div>
+        </div>`;
+    }
+
+    function renderCorsiView(el, audience) {
+      const isAziende = audience === "aziende";
+      const pool      = getAllCourses(audience);
+      const allIsc    = getIscrizioni();
+
+      const uniq         = (arr) => [...new Set(arr.filter(Boolean))].sort();
+      const sedeNames    = SEDI.map((s) => s.city);           /* fixed CESVIP sede list */
+      const categoryOpts = uniq(pool.map((c) => c.category));
+      const modeOpts     = uniq(pool.map((c) => c.mode));
+      const totIscrizioni= pool.reduce((a, c) => a + (allIsc[c.id] || []).length, 0);
+
+      let f = { query: "", sede: "", category: "", mode: "", hasIscritti: "" };
+
+      function buildFilterBar() {
+        return `
+          <div class="wp-filter-bar-extended" id="corsiFilterBar">
+            <!-- Search + meta -->
+            <div class="wp-filter-search-row">
+              <div class="wp-search-wrap wp-search-wrap--flex">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="corsiSearch" placeholder="Cerca titolo, categoria, descrizione…" autocomplete="off" value="${f.query}" />
+              </div>
+              <div class="wp-filter-meta">
+                <span id="corsiResultsCount" class="wp-results-count">${pool.length} di ${pool.length} corsi</span>
+                <button id="corsiReset" class="wp-reset-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  Azzera<span class="wp-reset-count"></span>
+                </button>
+              </div>
+            </div>
+            <!-- Pill groups -->
+            ${pillGroup("Sede CESVIP", '<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>', sedeNames, "sede", f.sede)}
+            ${pillGroup("Categoria", "", categoryOpts, "category", f.category)}
+            ${pillGroup("Modalità", "", modeOpts, "mode", f.mode)}
+            ${pillGroup("Iscrizioni", "", ["Con iscritti", "Senza iscritti"], "hasIscritti", f.hasIscritti === "yes" ? "Con iscritti" : f.hasIscritti === "no" ? "Senza iscritti" : "")}
+          </div>`;
+      }
+
+      el.innerHTML = `
+        <div class="wp-page-header">
+          <div>
+            <h2 class="wp-page-title">${isAziende ? "Corsi Aziendali" : "Corsi per Persone"}</h2>
+            <p class="wp-page-sub">${pool.length} corsi · ${totIscrizioni} iscrizioni totali</p>
+          </div>
+          <button class="admin-btn admin-btn--primary" onclick="openCourseModal(null,'${audience}')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nuovo corso
+          </button>
+        </div>
+
+        <div class="wp-card wp-filter-card" id="corsiFilterCardWrap"></div>
+
+        <div class="wp-card">
+          <div class="wp-table-wrap">
+            <table class="wp-table wp-table--courses">
+              <thead>
+                <tr>
+                  <th>Titolo corso</th>
+                  <th>Categoria</th>
+                  <th>Durata</th>
+                  <th>Sede</th>
+                  <th>Modalità</th>
+                  <th>Iscritti</th>
+                  <th>Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="corsiTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      function renderFilterBar() {
+        document.getElementById("corsiFilterCardWrap").innerHTML = buildFilterBar();
+        /* search */
+        document.getElementById("corsiSearch").addEventListener("input", (e) => { f.query = e.target.value; refresh(); });
+        /* pill clicks via delegation */
+        document.getElementById("corsiFilterBar").addEventListener("click", (e) => {
+          const pill = e.target.closest(".wp-pill");
+          if (!pill) return;
+          const group = pill.dataset.group;
+          const val   = pill.dataset.val;
+          /* map label to boolean key for hasIscritti */
+          if (group === "hasIscritti") {
+            const mapped = val === "Con iscritti" ? "yes" : "no";
+            f.hasIscritti = f.hasIscritti === mapped ? "" : mapped;
+          } else {
+            f[group] = f[group] === val ? "" : val;
+          }
+          renderFilterBar();
+          refresh();
+        });
+        /* reset */
+        document.getElementById("corsiReset").addEventListener("click", () => {
+          f = { query: "", sede: "", category: "", mode: "", hasIscritti: "" };
+          renderFilterBar();
+          refresh();
+        });
+      }
+
+      function refresh() { renderCorsiRows(audience, f); }
+      renderFilterBar();
+      refresh();
+    }
+
+    function renderCorsiRows(audience, f = {}) {
+      const allIsc  = getIscrizioni();
+      const pool    = getAllCourses(audience);
+      const tbody   = document.getElementById("corsiTbody");
+      if (!tbody) return;
+
+      const q = (f.query || "").toLowerCase();
+
+      let list = pool.filter((c) => {
+        if (q && !(c.title + c.category + (c.city || "") + (c.description || "")).toLowerCase().includes(q)) return false;
+        if (f.sede && c.city !== f.sede) return false;
+        if (f.category && c.category !== f.category) return false;
+        if (f.mode && c.mode !== f.mode) return false;
+        if (f.hasIscritti) {
+          const n = (allIsc[c.id] || []).length;
+          if (f.hasIscritti === "yes" && n === 0) return false;
+          if (f.hasIscritti === "no"  && n > 0)  return false;
+        }
+        return true;
+      });
+
+      /* update results count + reset badge */
+      const cnt = document.getElementById("corsiResultsCount");
+      if (cnt) cnt.textContent = `${list.length} di ${pool.length} corsi`;
+      const active = Object.values(f).filter(Boolean).length;
+      const rst = document.getElementById("corsiReset");
+      if (rst) { rst.classList.toggle("wp-reset-btn--active", active > 0); rst.querySelector(".wp-reset-count").textContent = active > 0 ? ` (${active})` : ""; }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="wp-td-empty">Nessun corso corrisponde ai filtri selezionati.</td></tr>`;
+        return;
+      }
+
+      const extraIds = new Set(getExtraCourses().map((c) => c.id));
+
+      tbody.innerHTML = list.map((c) => {
+        const iscrizioni = allIsc[c.id] || [];
+        const isExtra    = extraIds.has(c.id);
+        const isExpanded = expandedId === c.id;
+        return `
+          <tr class="wp-tr-course ${isExpanded ? "wp-tr--expanded" : ""}" data-id="${c.id}">
+            <td>
+              <div class="wp-td-name">${c.title}</div>
+              ${isExtra ? `<span class="wp-badge wp-badge--outline">Creato da admin</span>` : ""}
+            </td>
+            <td><span class="wp-cat-pill">${c.category}</span></td>
+            <td>${c.duration || "—"}</td>
+            <td>${c.city || "—"}</td>
+            <td>${c.mode || "—"}</td>
+            <td>
+              <span class="wp-count ${iscrizioni.length > 0 ? "wp-count--has" : ""}">
+                ${iscrizioni.length}
+              </span>
+            </td>
+            <td class="wp-actions-cell">
+              <button class="wp-action-btn wp-action-btn--primary" onclick="toggleExpand('${c.id}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Iscritti${iscrizioni.length > 0 ? ` (${iscrizioni.length})` : ""}
+              </button>
+              <button class="wp-action-btn" onclick="openCourseModal('${c.id}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Modifica
+              </button>
+              <a href="course.html?id=${c.id}" target="_blank" class="wp-action-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Scheda
+              </a>
+              ${isExtra ? `<button class="wp-action-btn wp-action-btn--danger" onclick="confirmDeleteCourse('${c.id}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                Elimina
+              </button>` : ""}
+            </td>
+          </tr>
+          ${isExpanded ? `
+          <tr class="wp-tr-expand">
+            <td colspan="7">${renderIscrizioniTable(c.id, iscrizioni)}</td>
+          </tr>` : ""}
+        `;
+      }).join("");
+    }
+
+    function toggleExpand(id) {
+      expandedId = expandedId === id ? null : id;
+      renderCurrentView();
+    }
+
+    function renderIscrizioniTable(courseId, iscrizioni) {
+      if (iscrizioni.length === 0) {
+        return `<div class="wp-expand-empty">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <p>Nessuna iscrizione ancora ricevuta per questo corso.</p>
+        </div>`;
+      }
+
+      const course = getAllCourses().find((c) => c.id === courseId);
+
+      return `
+        <div class="wp-expand-header">
+          <strong class="wp-expand-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            ${iscrizioni.length} iscrizione${iscrizioni.length !== 1 ? "i" : ""}
+          </strong>
+          <button class="wp-export-btn" onclick="exportCSV('${courseId}', 'iscrizioni')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Esporta CSV
+          </button>
+        </div>
+        <div class="wp-table-wrap wp-table-wrap--inner">
+          <table class="wp-table wp-table--inner">
+            <thead>
+              <tr>
+                <th>Nominativo</th>
+                <th>Email</th>
+                <th>C.F.</th>
+                <th>Città</th>
+                <th>Azienda</th>
+                <th>Sede CESVIP</th>
+                <th>CV</th>
+                <th>Data</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${iscrizioni.map((i) => `
+                <tr>
+                  <td>
+                    <div class="wp-td-name">${i.titolo ? i.titolo + " " : ""}${i.nome} ${i.cognome}</div>
+                    <div class="wp-td-sub">${i.tel || ""}</div>
+                  </td>
+                  <td><a href="mailto:${i.email}" class="wp-link">${i.email}</a></td>
+                  <td class="wp-td-cf">${i.codiceFiscale || "<span class='wp-muted'>—</span>"}</td>
+                  <td>${i.citta || "<span class='wp-muted'>—</span>"}</td>
+                  <td>${i.azienda || "<span class='wp-muted'>—</span>"}</td>
+                  <td>${i.sede}</td>
+                  <td>${i.cvFilename ? `<span class="wp-cv-tag" title="${i.cvFilename}">📄 CV</span>` : "<span class='wp-muted'>—</span>"}</td>
+                  <td class="wp-td-muted">${fmtDate(i.timestamp)}</td>
+                  <td class="wp-actions-cell">
+                    <button class="wp-action-btn wp-action-btn--primary" onclick="openCandidateModal('iscrizione','${courseId}','${i.id}')">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      Scheda
+                    </button>
+                    <button class="wp-del-btn" onclick="confirmDeleteIscrizione('${courseId}','${i.id}')" title="Elimina">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ════════════════════════════════════════
+       ANNUNCI DI LAVORO
+    ════════════════════════════════════════ */
+    function renderAnnunciView(el) {
+      const allCandidature = getCandidature();
+      const totCandidature = jobs.reduce((acc, j) => acc + (allCandidature[j.id] || []).length, 0);
+
+      const uniq        = (arr) => [...new Set(arr.filter(Boolean))].sort();
+      const sedeNames   = SEDI.map((s) => s.city);
+      const tipoOpts    = uniq(jobs.map((j) => j.type));
+      const settoreOpts = uniq(jobs.map((j) => j.sector));
+
+      let f = { query: "", sede: "", tipo: "", settore: "", hasCands: "" };
+
+      function buildFilterBar() {
+        return `
+          <div class="wp-filter-bar-extended" id="jobsFilterBar">
+            <div class="wp-filter-search-row">
+              <div class="wp-search-wrap wp-search-wrap--flex">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="jobsSearch" placeholder="Cerca titolo, settore, tipo contratto…" autocomplete="off" value="${f.query}" />
+              </div>
+              <div class="wp-filter-meta">
+                <span id="jobsResultsCount" class="wp-results-count">${jobs.length} di ${jobs.length} annunci</span>
+                <button id="jobsReset" class="wp-reset-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  Azzera<span class="wp-reset-count"></span>
+                </button>
+              </div>
+            </div>
+            ${pillGroup("Sede CESVIP", '<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>', sedeNames, "sede", f.sede)}
+            ${pillGroup("Tipo contratto", "", tipoOpts, "tipo", f.tipo)}
+            ${pillGroup("Settore", "", settoreOpts, "settore", f.settore)}
+            ${pillGroup("Candidature", "", ["Con candidature", "Senza candidature"], "hasCands", f.hasCands === "yes" ? "Con candidature" : f.hasCands === "no" ? "Senza candidature" : "")}
+          </div>`;
+      }
+
+      el.innerHTML = `
+        <div class="wp-page-header">
+          <div>
+            <h2 class="wp-page-title">Annunci di Lavoro</h2>
+            <p class="wp-page-sub">${jobs.length} annunci · ${totCandidature} candidature totali</p>
+          </div>
+          <a href="trova-lavoro.html" target="_blank" class="admin-btn admin-btn--outline">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Pagina pubblica
+          </a>
+        </div>
+
+        <div class="wp-card wp-filter-card" id="jobsFilterCardWrap"></div>
+
+        <div class="wp-card">
+          <div class="wp-table-wrap">
+            <table class="wp-table wp-table--jobs">
+              <thead>
+                <tr>
+                  <th>Titolo annuncio</th>
+                  <th>Sede / Città</th>
+                  <th>Settore</th>
+                  <th>Tipo contratto</th>
+                  <th>Pubblicato</th>
+                  <th>Candidati</th>
+                  <th>Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="jobsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      function renderFilterBar() {
+        document.getElementById("jobsFilterCardWrap").innerHTML = buildFilterBar();
+        document.getElementById("jobsSearch").addEventListener("input", (e) => { f.query = e.target.value; refresh(); });
+        document.getElementById("jobsFilterBar").addEventListener("click", (e) => {
+          const pill = e.target.closest(".wp-pill");
+          if (!pill) return;
+          const group = pill.dataset.group;
+          const val   = pill.dataset.val;
+          if (group === "hasCands") {
+            const mapped = val === "Con candidature" ? "yes" : "no";
+            f.hasCands = f.hasCands === mapped ? "" : mapped;
+          } else {
+            f[group] = f[group] === val ? "" : val;
+          }
+          renderFilterBar();
+          refresh();
+        });
+        document.getElementById("jobsReset").addEventListener("click", () => {
+          f = { query: "", sede: "", tipo: "", settore: "", hasCands: "" };
+          renderFilterBar();
+          refresh();
+        });
+      }
+
+      function refresh() { renderJobsRows(f); }
+      renderFilterBar();
+      refresh();
+    }
+
+    const TYPE_BADGE = {
+      "Tempo indeterminato": "wp-badge--green",
+      "Tempo determinato":   "wp-badge--blue",
+      "Apprendistato":       "wp-badge--yellow",
+      "Stage":               "wp-badge--purple",
+      "Part-time":           "wp-badge--orange",
+    };
+
+    function renderJobsRows(f = {}) {
+      const allCandidature = getCandidature();
+      const tbody = document.getElementById("jobsTbody");
+      if (!tbody) return;
+
+      const q = (f.query || "").toLowerCase();
+      const list = jobs.filter((j) => {
+        if (q && !(j.title + j.city + j.sector + j.type + (j.office || "")).toLowerCase().includes(q)) return false;
+        if (f.sede    && j.city   !== f.sede)    return false;
+        if (f.tipo    && j.type   !== f.tipo)    return false;
+        if (f.settore && j.sector !== f.settore) return false;
+        if (f.hasCands) {
+          const n = (allCandidature[j.id] || []).length;
+          if (f.hasCands === "yes" && n === 0) return false;
+          if (f.hasCands === "no"  && n > 0)  return false;
+        }
+        return true;
+      });
+
+      /* update counter */
+      const cnt = document.getElementById("jobsResultsCount");
+      if (cnt) cnt.textContent = `${list.length} di ${jobs.length} annunci`;
+      const active = Object.values(f).filter(Boolean).length;
+      const rst = document.getElementById("jobsReset");
+      if (rst) { rst.classList.toggle("wp-reset-btn--active", active > 0); rst.querySelector(".wp-reset-count").textContent = active > 0 ? ` (${active})` : ""; }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="wp-td-empty">Nessun annuncio trovato.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((j) => {
+        const cands = allCandidature[j.id] || [];
+        const isExpanded = expandedId === j.id;
+        return `
+          <tr class="wp-tr-course ${isExpanded ? "wp-tr--expanded" : ""}">
+            <td>
+              <div class="wp-td-name">${j.title}</div>
+              <span class="wp-badge ${TYPE_BADGE[j.type] || "wp-badge--blue"}">${j.type}</span>
+            </td>
+            <td>${j.city}</td>
+            <td>${j.sector}</td>
+            <td>${j.type}</td>
+            <td class="wp-td-muted">${j.posted}</td>
+            <td>
+              <span class="wp-count ${cands.length > 0 ? "wp-count--has" : ""}">
+                ${cands.length}
+              </span>
+            </td>
+            <td class="wp-actions-cell">
+              <button class="wp-action-btn wp-action-btn--primary" onclick="toggleExpand('${j.id}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Candidati ${cands.length > 0 ? `(${cands.length})` : ""}
+              </button>
+              <a href="job.html?id=${j.id}" target="_blank" class="wp-action-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Offerta
+              </a>
+            </td>
+          </tr>
+          ${isExpanded ? `
+          <tr class="wp-tr-expand">
+            <td colspan="7">${renderCandidatureTable(j.id, cands)}</td>
+          </tr>` : ""}
+        `;
+      }).join("");
+    }
+
+    function renderCandidatureTable(jobId, cands) {
+      if (cands.length === 0) {
+        return `<div class="wp-expand-empty">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <p>Nessuna candidatura ancora ricevuta per questo annuncio.</p>
+        </div>`;
+      }
+
+      return `
+        <div class="wp-expand-header">
+          <strong class="wp-expand-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            ${cands.length} candidatura${cands.length !== 1 ? "e" : ""}
+          </strong>
+          <button class="wp-export-btn" onclick="exportCSV('${jobId}', 'candidature')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Esporta CSV
+          </button>
+        </div>
+        <div class="wp-table-wrap wp-table-wrap--inner">
+          <table class="wp-table wp-table--inner">
+            <thead>
+              <tr>
+                <th>Nominativo</th>
+                <th>Email</th>
+                <th>C.F.</th>
+                <th>Città</th>
+                <th>CV</th>
+                <th>Sede</th>
+                <th>Lettera</th>
+                <th>Data</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cands.map((c) => `
+                <tr>
+                  <td>
+                    <div class="wp-td-name">${c.nome} ${c.cognome}</div>
+                    <div class="wp-td-sub">${c.tel || ""}</div>
+                  </td>
+                  <td><a href="mailto:${c.email}" class="wp-link">${c.email}</a></td>
+                  <td class="wp-td-cf">${c.codiceFiscale || "<span class='wp-muted'>—</span>"}</td>
+                  <td>${c.citta || "<span class='wp-muted'>—</span>"}</td>
+                  <td>${c.cvFilename ? `<span class="wp-cv-tag" title="${c.cvFilename}">📄 CV</span>` : "<span class='wp-muted'>—</span>"}</td>
+                  <td>${c.sede}</td>
+                  <td class="wp-td-ellipsis">${c.lettera
+                    ? `<span class="wp-lettera" title="${c.lettera.replace(/"/g, "&quot;")}">${c.lettera.substring(0, 55)}${c.lettera.length > 55 ? "…" : ""}</span>`
+                    : "<span class='wp-muted'>—</span>"}</td>
+                  <td class="wp-td-muted">${fmtDate(c.timestamp)}</td>
+                  <td class="wp-actions-cell">
+                    <button class="wp-action-btn wp-action-btn--primary" onclick="openCandidateModal('candidatura','${jobId}','${c.id}')">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      Scheda
+                    </button>
+                    <button class="wp-del-btn" onclick="confirmDeleteCandidatura('${jobId}','${c.id}')" title="Elimina">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                    </button>
+                  </td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ════════════════════════════════════════
+       CSV EXPORT
+    ════════════════════════════════════════ */
+    function exportCSV(id, type) {
+      let rows, headers, filename;
+      if (type === "iscrizioni") {
+        const list = getIscrizioni()[id] || [];
+        headers  = ["Nome", "Cognome", "Email", "Telefono", "Azienda", "Sede CESVIP", "Data"];
+        rows     = list.map((i) => [i.nome, i.cognome, i.email, i.tel || "", i.azienda || "", i.sede, fmtDate(i.timestamp)]);
+        filename = `iscrizioni_${id}.csv`;
+      } else {
+        const list = getCandidature()[id] || [];
+        headers  = ["Nome", "Cognome", "Email", "Telefono", "CV", "Sede", "Lettera", "Data"];
+        rows     = list.map((c) => [c.nome, c.cognome, c.email, c.tel || "", c.cvFilename || "", c.sede, c.lettera || "", fmtDate(c.timestamp)]);
+        filename = `candidature_${id}.csv`;
+      }
+      const csv = [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csv);
+      a.download = filename;
+      a.click();
+    }
+
+    /* ════════════════════════════════════════
+       DELETE CONFIRMATIONS
+    ════════════════════════════════════════ */
+    function confirmDeleteIscrizione(courseId, iscId) {
+      if (confirm("Eliminare questa iscrizione?")) {
+        deleteIscrizione(courseId, iscId);
+        renderCurrentView();
+      }
+    }
+    function confirmDeleteCandidatura(jobId, candId) {
+      if (confirm("Eliminare questa candidatura?")) {
+        deleteCandidatura(jobId, candId);
+        renderCurrentView();
+      }
+    }
+    function confirmDeleteCourse(id) {
+      if (confirm("Eliminare definitivamente questo corso?")) {
+        deleteExtraCourse(id);
+        renderCurrentView();
+      }
+    }
+
+    /* ════════════════════════════════════════
+       COURSE MODAL
+    ════════════════════════════════════════ */
+    const CATS_AZIENDE = ["Sicurezza", "Apprendistato", "Risorse Umane", "Finanza Agevolata", "Compliance", "Management", "Informatica", "Comunicazione", "Altro"];
+    const CATS_PERSONE = ["Orientamento", "Formazione professionale", "Informatica", "Lingue", "Salute e benessere", "Imprenditorialità", "Comunicazione", "Altro"];
+    const MODES        = ["In presenza", "Online", "Presenza/Online"];
+
+    function openCourseModal(courseId = null, defaultAudience = "aziende") {
+      const course   = courseId ? getAllCourses().find((c) => c.id === courseId) : null;
+      const audience = course ? course.audience : defaultAudience;
+      const isNew    = !courseId;
+      const cats     = audience === "aziende" ? CATS_AZIENDE : CATS_PERSONE;
+
+      const modal = document.getElementById("adminModal");
+      document.getElementById("adminModalInner").innerHTML = `
+        <div class="admin-modal-header">
+          <h3 class="admin-modal-title" id="adminModalTitle">
+            ${isNew ? (audience === "aziende" ? "Nuovo Corso Aziendale" : "Nuovo Corso per Persone") : "Modifica Corso"}
+          </h3>
+          <button class="admin-modal-close" onclick="closeModal()" aria-label="Chiudi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <form id="courseModalForm" class="admin-modal-form" novalidate>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group" style="flex:2">
+              <label>Titolo corso <span class="req">*</span></label>
+              <input type="text" id="mTitle" placeholder="es. Leadership e gestione del team" value="${course?.title || ""}" required />
+              <span class="admin-field-err" id="mErrTitle"></span>
+            </div>
+            <div class="admin-form-group">
+              <label>Destinatari <span class="req">*</span></label>
+              <select id="mAudience">
+                <option value="aziende" ${audience === "aziende" ? "selected" : ""}>Aziende</option>
+                <option value="persone" ${audience === "persone" ? "selected" : ""}>Persone</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label>Categoria <span class="req">*</span></label>
+              <select id="mCategory">
+                ${cats.map((cat) => `<option value="${cat}" ${course?.category === cat ? "selected" : ""}>${cat}</option>`).join("")}
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label>Durata <span class="req">*</span></label>
+              <input type="text" id="mDuration" placeholder="es. 24 ore" value="${course?.duration || ""}" required />
+              <span class="admin-field-err" id="mErrDuration"></span>
+            </div>
+            <div class="admin-form-group">
+              <label>Modalità</label>
+              <select id="mMode">
+                ${MODES.map((m) => `<option value="${m}" ${course?.mode === m ? "selected" : ""}>${m}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label>Città</label>
+              <input type="text" id="mCity" placeholder="es. Milano" value="${course?.city || ""}" />
+            </div>
+            <div class="admin-form-group">
+              <label>Data inizio</label>
+              <input type="text" id="mStart" placeholder="es. 12 Maggio 2026" value="${course?.start || ""}" />
+            </div>
+            <div class="admin-form-group">
+              <label>Prezzo (€)</label>
+              <input type="text" id="mPrice" placeholder="es. 490" value="${course?.price || ""}" />
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label>Descrizione</label>
+            <textarea id="mDescription" rows="3" placeholder="Breve descrizione del corso…">${course?.description || ""}</textarea>
+          </div>
+
+          <div class="admin-form-group">
+            <label>Argomenti trattati <small class="wp-muted">(uno per riga)</small></label>
+            <textarea id="mTopics" rows="4" placeholder="es.&#10;Principi del GDPR&#10;Gestione del data breach">${(course?.topics || []).join("\n")}</textarea>
+          </div>
+
+          <div class="admin-modal-footer">
+            <button type="button" class="admin-btn admin-btn--ghost" onclick="closeModal()">Annulla</button>
+            <button type="submit" class="admin-btn admin-btn--primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+              ${isNew ? "Crea corso" : "Salva modifiche"}
+            </button>
+          </div>
+
+        </form>
+      `;
+
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      document.getElementById("mTitle").focus();
+
+      document.getElementById("courseModalForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title    = document.getElementById("mTitle").value.trim();
+        const duration = document.getElementById("mDuration").value.trim();
+
+        document.getElementById("mErrTitle").textContent    = title    ? "" : "Il titolo è obbligatorio.";
+        document.getElementById("mErrDuration").textContent = duration ? "" : "La durata è obbligatoria.";
+        if (!title || !duration) return;
+
+        const newCourse = {
+          id:          course?.id || ("custom-" + Date.now().toString(36)),
+          title,
+          audience:    document.getElementById("mAudience").value,
+          category:    document.getElementById("mCategory").value,
+          duration,
+          mode:        document.getElementById("mMode").value,
+          city:        document.getElementById("mCity").value.trim(),
+          start:       document.getElementById("mStart").value.trim(),
+          price:       document.getElementById("mPrice").value.trim(),
+          description: document.getElementById("mDescription").value.trim(),
+          topics:      document.getElementById("mTopics").value.split("\n").map((t) => t.trim()).filter(Boolean),
+        };
+
+        saveExtraCourse(newCourse);
+        closeModal();
+        navigate(newCourse.audience === "aziende" ? "corsi-aziendali" : "corsi-persone");
+      });
+    }
+
+    function closeModal() {
+      document.getElementById("adminModal").hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    /* ════════════════════════════════════════
+       CANDIDATE PROFILE MODAL
+    ════════════════════════════════════════ */
+    let _candCtx = null; // { type, parentId, candId }
+
+    function openCandidateModal(type, parentId, candId) {
+      _candCtx = { type, parentId, candId };
+
+      let person, parentLabel, badgeClass, badgeText;
+
+      if (type === "iscrizione") {
+        const all = getIscrizioni();
+        person = (all[parentId] || []).find((i) => i.id === candId);
+        const course = getAllCourses().find((c) => c.id === parentId);
+        parentLabel = course ? course.title : parentId;
+        badgeClass  = "wp-badge--blue";
+        badgeText   = "Iscrizione corso";
+      } else {
+        const all = getCandidature();
+        person = (all[parentId] || []).find((c) => c.id === candId);
+        const job = jobs.find((j) => j.id === parentId);
+        parentLabel = job ? job.title : parentId;
+        badgeClass  = "wp-badge--green";
+        badgeText   = "Candidatura lavoro";
+      }
+
+      if (!person) return;
+
+      const initials = ((person.nome || "?")[0] + (person.cognome || "?")[0]).toUpperCase();
+      const fullName = `${person.titolo ? person.titolo + " " : ""}${person.nome} ${person.cognome}`;
+
+      const modal = document.getElementById("adminModal");
+      document.getElementById("adminModalInner").innerHTML = `
+        <!-- Profile header -->
+        <div class="cand-header">
+          <div class="cand-avatar-lg">${initials}</div>
+          <div class="cand-header-info">
+            <h3 class="cand-fullname">${fullName}</h3>
+            <p class="cand-parent-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>
+              ${parentLabel}
+            </p>
+            <div class="cand-header-badges">
+              <span class="wp-badge ${badgeClass}">${badgeText}</span>
+              ${person.azienda ? `<span class="wp-badge wp-badge--outline">${person.azienda}</span>` : ""}
+            </div>
+          </div>
+          <button class="admin-modal-close cand-close-btn" onclick="closeModal()" aria-label="Chiudi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div class="cand-body">
+
+          <!-- Dati personali -->
+          <div class="cand-section">
+            <h4 class="cand-section-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Dati personali
+            </h4>
+            <div class="cand-grid">
+              <div class="cand-field"><span class="cand-label">Nome</span><span class="cand-value">${person.nome || "—"}</span></div>
+              <div class="cand-field"><span class="cand-label">Cognome</span><span class="cand-value">${person.cognome || "—"}</span></div>
+              <div class="cand-field cand-field--full">
+                <span class="cand-label">Codice Fiscale</span>
+                <span class="cand-value cand-value--mono">${person.codiceFiscale || "—"}</span>
+              </div>
+              <div class="cand-field">
+                <span class="cand-label">Email</span>
+                <a href="mailto:${person.email}" class="cand-value wp-link">${person.email}</a>
+              </div>
+              <div class="cand-field"><span class="cand-label">Telefono</span><span class="cand-value">${person.tel || "—"}</span></div>
+              <div class="cand-field"><span class="cand-label">Città</span><span class="cand-value">${person.citta || "—"}</span></div>
+              <div class="cand-field"><span class="cand-label">CAP</span><span class="cand-value">${person.cap || "—"}</span></div>
+              <div class="cand-field cand-field--full"><span class="cand-label">Indirizzo</span><span class="cand-value">${person.via || "—"}</span></div>
+            </div>
+          </div>
+
+          <!-- Azienda (solo se presente) -->
+          ${person.azienda ? `
+          <div class="cand-section">
+            <h4 class="cand-section-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Dati azienda
+            </h4>
+            <div class="cand-grid">
+              <div class="cand-field cand-field--full"><span class="cand-label">Ragione sociale</span><span class="cand-value">${person.azienda}</span></div>
+            </div>
+          </div>` : ""}
+
+          <!-- Iscrizione / Candidatura -->
+          <div class="cand-section">
+            <h4 class="cand-section-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              ${type === "iscrizione" ? "Dettaglio iscrizione" : "Dettaglio candidatura"}
+            </h4>
+            <div class="cand-grid">
+              <div class="cand-field cand-field--full"><span class="cand-label">${type === "iscrizione" ? "Corso" : "Offerta di lavoro"}</span><span class="cand-value"><strong>${parentLabel}</strong></span></div>
+              <div class="cand-field"><span class="cand-label">Sede CESVIP</span><span class="cand-value">${person.sede || "—"}</span></div>
+              <div class="cand-field"><span class="cand-label">Data</span><span class="cand-value">${fmtDT(person.timestamp)}</span></div>
+            </div>
+          </div>
+
+          <!-- CV -->
+          <div class="cand-section">
+            <h4 class="cand-section-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Curriculum Vitae
+            </h4>
+            ${person.cvFilename
+              ? `<div class="cand-cv-box">
+                   <div class="cand-cv-icon">
+                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                   </div>
+                   <div class="cand-cv-info">
+                     <strong>${person.cvFilename}</strong>
+                     <span>Documento allegato · PDF/Word</span>
+                   </div>
+                   <button class="admin-btn admin-btn--outline cand-cv-dl" onclick="cvDownloadNotice('${person.cvFilename.replace(/'/g,"\\'")}')">
+                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                     Scarica
+                   </button>
+                 </div>`
+              : `<p class="wp-muted" style="padding:.5rem 0">Nessun CV allegato.</p>`
+            }
+          </div>
+
+          <!-- Lettera / note candidatura -->
+          ${(person.lettera || (type === "candidatura")) ? `
+          <div class="cand-section">
+            <h4 class="cand-section-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Lettera di presentazione
+            </h4>
+            <div class="cand-note-box">${person.lettera || "<span class='wp-muted'>Nessuna lettera allegata.</span>"}</div>
+          </div>` : ""}
+
+          <!-- Note admin (editabile) -->
+          <div class="cand-section">
+            <h4 class="cand-section-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Note amministratore
+            </h4>
+            <textarea id="candNoteArea" class="cand-note-textarea" rows="4" placeholder="Aggiungi note interne sul candidato…">${person.note || ""}</textarea>
+            <div class="cand-note-actions">
+              <button class="admin-btn admin-btn--primary" onclick="saveCandidateNote()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                Salva note
+              </button>
+              <span id="noteSavedMsg" class="cand-save-msg" hidden>✓ Salvato</span>
+            </div>
+          </div>
+
+        </div><!-- /cand-body -->
+      `;
+
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function saveCandidateNote() {
+      if (!_candCtx) return;
+      const note = document.getElementById("candNoteArea")?.value || "";
+      const { type, parentId, candId } = _candCtx;
+
+      if (type === "iscrizione") updateIscrizioneNote(parentId, candId, note);
+      else                       updateCandidaturaNote(parentId, candId, note);
+
+      const msg = document.getElementById("noteSavedMsg");
+      if (msg) { msg.hidden = false; setTimeout(() => { msg.hidden = true; }, 2500); }
+    }
+
+    function cvDownloadNotice(filename) {
+      alert(`File: ${filename}\n\nIn ambiente demo i file non sono disponibili per il download.\nIn produzione questo pulsante scaricherebbe il CV allegato dal server.`);
+    }
+
+    /* ════════════════════════════════════════
+       INIT
+    ════════════════════════════════════════ */
+    document.addEventListener("DOMContentLoaded", () => {
+
+      /* nav */
+      document.querySelectorAll(".admin-nav-item").forEach((el) =>
+        el.addEventListener("click", () => navigate(el.dataset.view))
+      );
+
+      /* mobile sidebar toggle */
+      document.getElementById("adminMenuToggle")?.addEventListener("click", () => {
+        document.getElementById("wpSidebar")?.classList.toggle("open");
+      });
+
+      /* close sidebar on overlay click (mobile) */
+      document.getElementById("wpSidebar")?.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget)
+          document.getElementById("wpSidebar").classList.remove("open");
+      });
+
+      /* modal close on backdrop */
+      document.getElementById("adminModal")?.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeModal();
+      });
+
+      /* Esc to close modal */
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      /* timestamp */
+      const ts = document.getElementById("adminTimestamp");
+      if (ts) ts.textContent = new Date().toLocaleDateString("it-IT", { weekday: "short", day: "2-digit", month: "long", year: "numeric" });
+
+      /* ── Auto-seed (or refresh if data lacks new fields like codiceFiscale) ── */
+      const iscrizioni = getIscrizioni();
+      const firstIsc   = Object.values(iscrizioni)[0]?.[0];
+      if (!firstIsc || !firstIsc.codiceFiscale) seedIscrizioniDemo();
+      if (Object.keys(getCandidature()).length === 0) seedDemoData();
+
+      navigate("dashboard");
+    });
+    </script>
+
+  </body>
+</html>

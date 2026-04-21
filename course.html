@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scheda Corso — CESVIP Lombardia</title>
+    <meta name="description" content="Scheda dettagliata corso CESVIP Lombardia." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html" aria-label="Vai alla home">
+          <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" />
+        </a>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="courses.html">Corsi</a>
+          <a href="trova-lavoro.html">Trova lavoro</a>
+          <a href="index.html#contatti">Contatti</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-page">
+
+      <!-- Dynamic hero banner injected by JS -->
+      <div id="detailHero" class="detail-hero"></div>
+
+      <div class="container detail-layout">
+        <!-- LEFT: course info -->
+        <article id="detailMain" class="detail-main"></article>
+
+        <!-- RIGHT: sticky booking form -->
+        <aside class="detail-sidebar">
+          <div class="booking-card" id="bookingCard">
+            <div class="booking-card-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              Prenota il tuo posto
+            </div>
+            <form id="bookingForm" class="booking-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fNome">Nome <span class="req">*</span></label>
+                  <input id="fNome" type="text" placeholder="Mario" required autocomplete="given-name" />
+                  <span class="field-error" id="errNome"></span>
+                </div>
+                <div class="form-group">
+                  <label for="fCognome">Cognome <span class="req">*</span></label>
+                  <input id="fCognome" type="text" placeholder="Rossi" required autocomplete="family-name" />
+                  <span class="field-error" id="errCognome"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fEmail">Email <span class="req">*</span></label>
+                <input id="fEmail" type="email" placeholder="mario.rossi@email.it" required autocomplete="email" />
+                <span class="field-error" id="errEmail"></span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fTel">Telefono</label>
+                  <input id="fTel" type="tel" placeholder="+39 333 000 0000" autocomplete="tel" />
+                </div>
+                <div class="form-group">
+                  <label for="fCF">Codice fiscale</label>
+                  <input id="fCF" type="text" placeholder="RSSMRA80A01H501Z" maxlength="16" style="text-transform:uppercase" autocomplete="off" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fCitta">Città</label>
+                  <input id="fCitta" type="text" placeholder="Milano" autocomplete="address-level2" />
+                </div>
+                <div class="form-group">
+                  <label for="fCAP">CAP</label>
+                  <input id="fCAP" type="text" placeholder="20100" maxlength="5" autocomplete="postal-code" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fVia">Indirizzo</label>
+                <input id="fVia" type="text" placeholder="Via Roma 25" autocomplete="street-address" />
+              </div>
+              <div id="fAziendaGroup" class="form-group" style="display:none">
+                <label for="fAzienda">Nome azienda</label>
+                <input id="fAzienda" type="text" placeholder="Ragione sociale" autocomplete="organization" />
+              </div>
+              <div class="form-group">
+                <label for="fSede">Sede preferita <span class="req">*</span></label>
+                <select id="fSede" required>
+                  <option value="">— Scegli la sede —</option>
+                </select>
+                <span class="field-error" id="errSede"></span>
+              </div>
+              <div class="form-group">
+                <label for="fCV">Allega il tuo CV</label>
+                <div class="file-input-wrap">
+                  <input type="file" id="fCV" accept=".pdf,.doc,.docx" class="file-input-hidden" />
+                  <label for="fCV" class="file-input-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span id="fCVLabel">Seleziona PDF o Word…</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="fNote">Note o richieste</label>
+                <textarea id="fNote" rows="3" placeholder="Eventuali informazioni aggiuntive..."></textarea>
+              </div>
+              <div class="privacy-row">
+                <input type="checkbox" id="fPrivacy" required />
+                <label for="fPrivacy">Ho letto l'<a href="#" class="link-inline">informativa sulla privacy</a> e acconsento al trattamento dei dati.</label>
+              </div>
+              <span class="field-error" id="errPrivacy"></span>
+              <button type="submit" class="btn btn-primary btn-submit">
+                Invia richiesta
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </form>
+            <div id="bookingSuccess" class="booking-success" hidden>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <h3>Richiesta inviata!</h3>
+              <p>Ti contatteremo entro 24 ore per confermare la prenotazione.</p>
+              <a href="courses.html" class="btn btn-secondary">Esplora altri corsi</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" class="footer-logo" />
+        <p>© 2026 CESVIP Lombardia — Ente accreditato Regione Lombardia n° 8</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

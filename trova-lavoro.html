@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trova Lavoro — CESVIP Lombardia</title>
+    <meta name="description" content="Consulta le offerte di lavoro CESVIP Lombardia e invia la tua autocandidatura. 10 sedi operative in Lombardia." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html" aria-label="CESVIP Lombardia — Home">
+          <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" />
+        </a>
+        <nav class="main-nav" aria-label="Navigazione principale">
+          <a href="index.html">Home</a>
+          <a href="courses-aziende.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Corsi Aziende
+          </a>
+          <a href="courses-persone.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Corsi Persone
+          </a>
+          <a href="trova-lavoro.html" class="nav-active">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Trova lavoro
+          </a>
+          <a href="index.html#chi-siamo">Chi siamo</a>
+          <a href="index.html#sedi">Sedi</a>
+          <a href="index.html#contatti">Contatti</a>
+        </nav>
+        <button class="nav-burger" aria-label="Apri menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ── HERO ── -->
+      <section class="dedicated-hero dedicated-hero--persone jobs-hero" aria-labelledby="jobs-hero-title">
+        <div class="dedicated-hero-deco" aria-hidden="true">
+          <div class="deco-circle deco-circle--1"></div>
+          <div class="deco-circle deco-circle--2"></div>
+          <svg class="deco-wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C400,90 1040,10 1440,50 L1440,90 L0,90 Z" fill="white"/></svg>
+        </div>
+        <div class="container dedicated-hero-content">
+          <a class="back-link" href="index.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Torna alla home
+          </a>
+          <div class="dedicated-hero-badge dedicated-hero-badge--teal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Opportunità di lavoro
+          </div>
+          <h1 id="jobs-hero-title">Trova il tuo lavoro in Lombardia</h1>
+          <p class="dedicated-hero-sub">
+            Consulta le offerte aperte nei Job Center CESVIP Lombardia. Non trovi nulla di adatto?
+            Invia la tua autocandidatura — il nostro team ti contatterà non appena si apre un'opportunità in linea con il tuo profilo.
+          </p>
+          <div class="dedicated-hero-tags" aria-label="Servizi disponibili">
+            <span>Job Center · 10 sedi</span>
+            <span>Ricerca e selezione</span>
+            <span>Stage e tirocini</span>
+            <span>Categorie protette L.68/99</span>
+            <span>GOL · Dote Unica</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── JOBS LAYOUT ── -->
+      <section class="jobs-section">
+        <div class="container jobs-container">
+
+          <!-- LEFT: offerte -->
+          <div class="jobs-main">
+
+            <div class="jobs-intro-banner">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <p>
+                Al momento non ci sono offerte in linea con le tue esigenze? Ti consigliamo di inviare comunque la tua
+                <a href="#autocandidatura" class="link-inline">autocandidatura</a> o di metterti in contatto con i nostri
+                <strong>Job Center</strong> presso le 10 sedi CESVIP Lombardia per conoscere le opportunità che il mercato
+                del lavoro locale offre.
+              </p>
+            </div>
+
+            <p id="jobsCount" class="results-count" aria-live="polite"></p>
+
+            <ul id="jobsList" class="jobs-list" aria-label="Offerte di lavoro"></ul>
+
+          </div>
+
+          <!-- RIGHT: filtri -->
+          <aside class="jobs-sidebar" aria-label="Filtri offerte">
+
+            <div class="jobs-filter-card">
+              <h3 class="jobs-filter-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>
+                Filtri
+              </h3>
+              <div class="form-group">
+                <label for="jobSearch">Testo da ricercare</label>
+                <input id="jobSearch" type="search" placeholder="Ruolo, settore, parola chiave..." />
+              </div>
+              <div class="form-group">
+                <label for="jobSede">Sede CESVIP Lombardia</label>
+                <select id="jobSede">
+                  <option value="all">Tutte le sedi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="jobType">Tipo di contratto</label>
+                <select id="jobType">
+                  <option value="all">Tutti i contratti</option>
+                  <option value="Tempo indeterminato">Tempo indeterminato</option>
+                  <option value="Tempo determinato">Tempo determinato</option>
+                  <option value="Stage">Stage</option>
+                  <option value="Part-time">Part-time</option>
+                </select>
+              </div>
+              <button type="button" id="resetJobFilters" class="btn-reset btn-reset--full">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Azzera filtri
+              </button>
+            </div>
+
+            <!-- Autocandidatura -->
+            <div class="spontaneous-card" id="autocandidatura">
+              <div class="spontaneous-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <h3>Invia la tua autocandidatura</h3>
+              <p>
+                Non hai trovato l'offerta giusta? Inviaci il tuo CV: il nostro team lo valuta e ti contatta quando si apre una posizione adatta al tuo profilo.
+              </p>
+              <a href="index.html#contatti" class="btn btn-teal btn-submit">
+                Contatta il tuo Job Center
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+
+          </aside>
+        </div>
+      </section>
+
+      <!-- ── GOL BANNER ── -->
+      <section class="gol-banner" aria-label="Programmi GOL e Dote Unica Lavoro">
+        <div class="container gol-banner-inner">
+          <div class="gol-banner-text">
+            <p class="eyebrow" style="color:rgba(255,255,255,.7)">Gratuito per tutti i cittadini</p>
+            <h2>Programmi GOL e Dote Unica Lavoro</h2>
+            <p>
+              Grazie ai contributi di Unione Europea, Ministero del Lavoro e Regione Lombardia, i nostri Job Center
+              offrono servizi gratuiti di orientamento, supporto al CV, gestione del colloquio e accompagnamento al lavoro.
+            </p>
+          </div>
+          <a href="courses-persone.html" class="btn btn-white">
+            Scopri i corsi per persone
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" class="footer-logo" />
+          <p>CE.SVI.P Lombardia è attivo dal 1996 nel supporto a imprese e persone nel territorio lombardo.</p>
+          <p class="footer-small">Ente accreditato Albo Servizi formativi Regione Lombardia n° 8 · Albo Servizi per il lavoro n° 6</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigazione footer">
+          <h4>Corsi</h4>
+          <a href="courses-aziende.html">Per aziende</a>
+          <a href="courses-persone.html">Per persone</a>
+          <a href="courses.html">Tutti i corsi</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Informazioni">
+          <h4>Informazioni</h4>
+          <a href="index.html#chi-siamo">Chi siamo</a>
+          <a href="index.html#qualita">Qualità</a>
+          <a href="index.html#sedi">Le nostre sedi</a>
+          <a href="index.html#contatti">Contattaci</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2026 CE.SVI.P Lombardia — Certificato UNI EN ISO 9001:2015</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

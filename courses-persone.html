@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corsi per Persone — CESVIP Lombardia</title>
+    <meta name="description" content="Percorsi formativi CESVIP Lombardia per persone: orientamento, GOL, competenze digitali, ECM, soft skills e supporto alla ricerca del lavoro." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-audience="persone">
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html" aria-label="CESVIP Lombardia — Home">
+          <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" />
+        </a>
+        <nav class="main-nav" aria-label="Navigazione principale">
+          <a href="index.html">Home</a>
+          <a href="courses-aziende.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Corsi Aziende
+          </a>
+          <a href="courses-persone.html" class="nav-active">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Corsi Persone
+          </a>
+          <a href="trova-lavoro.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Trova lavoro
+          </a>
+          <a href="index.html#chi-siamo">Chi siamo</a>
+          <a href="index.html#sedi">Sedi</a>
+          <a href="index.html#contatti">Contatti</a>
+        </nav>
+        <button class="nav-burger" aria-label="Apri menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ── HERO ── -->
+      <section class="dedicated-hero dedicated-hero--persone" aria-labelledby="hero-title">
+        <div class="dedicated-hero-deco" aria-hidden="true">
+          <div class="deco-circle deco-circle--1"></div>
+          <div class="deco-circle deco-circle--2"></div>
+          <svg class="deco-wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C400,90 1040,10 1440,50 L1440,90 L0,90 Z" fill="white"/></svg>
+        </div>
+        <div class="container dedicated-hero-content">
+          <a class="back-link" href="index.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Torna alla home
+          </a>
+          <div class="dedicated-hero-badge dedicated-hero-badge--teal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Per le persone
+          </div>
+          <h1 id="hero-title">Cresci, impara, trova lavoro</h1>
+          <p class="dedicated-hero-sub">
+            Percorsi gratuiti e finanziati da Regione Lombardia e Unione Europea per supportarti nella ricerca del lavoro, nell'aggiornamento delle competenze e nello sviluppo professionale.
+          </p>
+          <div class="dedicated-hero-tags" aria-label="Aree principali">
+            <span>Orientamento GOL</span>
+            <span>Dote Unica Lavoro</span>
+            <span>Competenze digitali</span>
+            <span>Soft Skills</span>
+            <span>ECM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FILTERS ── -->
+      <section class="catalog-filters-section">
+        <div class="container">
+          <form id="filters" class="filters-bar filters-bar--compact" aria-label="Filtri corsi persone">
+            <div class="filter-field filter-field-search">
+              <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="searchInput" type="search" placeholder="Cerca corso, area, parola chiave..." />
+            </div>
+            <div class="filter-field">
+              <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <select id="citySelect">
+                <option value="all">Tutte le sedi</option>
+              </select>
+            </div>
+            <button type="button" id="resetFilters" class="btn-reset" aria-label="Azzera filtri">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Reset
+            </button>
+          </form>
+
+          <!-- Area pills -->
+          <div id="categoryPills" class="category-pills-bar" role="group" aria-label="Filtra per area"></div>
+
+          <p id="resultsCount" class="results-count" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ── GRID ── -->
+      <section class="catalog-results">
+        <div class="container">
+          <div id="coursesGridPersone" class="courses-grid"></div>
+        </div>
+      </section>
+
+      <!-- ── SWITCH BANNER ── -->
+      <section class="switch-banner switch-banner--aziende" aria-label="Vai ai corsi per aziende">
+        <div class="container switch-banner-inner">
+          <div>
+            <p class="switch-label">Sei un'azienda e cerchi formazione per il tuo team?</p>
+            <p class="switch-sub">Scopri i percorsi per aziende: sicurezza, apprendistato, selezione del personale e molto altro.</p>
+          </div>
+          <a href="courses-aziende.html" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Corsi per aziende
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-cesvip.png" alt="Logo CESVIP Lombardia" class="footer-logo" />
+          <p>CE.SVI.P Lombardia è attivo dal 1996 nel supporto a imprese e persone nel territorio lombardo.</p>
+          <p class="footer-small">Ente accreditato Albo Servizi formativi Regione Lombardia n° 8</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigazione footer">
+          <h4>Corsi</h4>
+          <a href="courses-aziende.html">Per aziende</a>
+          <a href="courses-persone.html">Per persone</a>
+          <a href="courses.html">Tutti i corsi</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Informazioni">
+          <h4>Informazioni</h4>
+          <a href="index.html#chi-siamo">Chi siamo</a>
+          <a href="index.html#qualita">Qualità</a>
+          <a href="index.html#sedi">Le nostre sedi</a>
+          <a href="index.html#contatti">Contattaci</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2026 CE.SVI.P Lombardia — Certificato UNI EN ISO 9001:2015</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
