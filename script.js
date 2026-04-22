@@ -791,18 +791,55 @@ function initCourseDetailPage() {
     <section class="detail-section detail-info-grid">
       <h2>Informazioni pratiche</h2>
       <dl class="info-dl">
-        <div><dt>Area tematica</dt><dd>${course.category}</dd></div>
-        <div><dt>Durata</dt><dd>${course.duration}</dd></div>
-        <div><dt>Modalità</dt><dd>${course.mode}</dd></div>
-        <div><dt>Sede principale</dt><dd>${course.city}</dd></div>
-        <div><dt>Data inizio</dt><dd>${course.start}</dd></div>
-        <div><dt>Destinatari</dt><dd>${AUDIENCE_LABEL[course.audience]}</dd></div>
+        <div>
+          <dt>
+            <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+            Area tematica
+          </dt>
+          <dd>${course.category}</dd>
+        </div>
+        <div>
+          <dt>
+            <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            Durata
+          </dt>
+          <dd>${course.duration}</dd>
+        </div>
+        <div>
+          <dt>
+            <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg></span>
+            Modalità
+          </dt>
+          <dd>${course.mode}</dd>
+        </div>
+        <div>
+          <dt>
+            <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            Sede principale
+          </dt>
+          <dd>${course.city}</dd>
+        </div>
+        <div>
+          <dt>
+            <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+            Data inizio
+          </dt>
+          <dd>${course.start}</dd>
+        </div>
+        <div>
+          <dt>
+            <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+            Destinatari
+          </dt>
+          <dd>${AUDIENCE_LABEL[course.audience]}</dd>
+        </div>
       </dl>
     </section>`;
 
   /* Booking form: populate sede select */
   const fSede = document.querySelector("#fSede");
   const fAziendaGroup = document.querySelector("#fAziendaGroup");
+  let defaultSede = "";
   if (fSede) {
     SEDI.forEach(({ city }) => {
       const opt = document.createElement("option");
@@ -812,7 +849,10 @@ function initCourseDetailPage() {
     });
     /* Pre-select the course city if available */
     const match = SEDI.find((s) => s.city === course.city);
-    if (match) fSede.value = match.city;
+    if (match) {
+      fSede.value = match.city;
+      defaultSede = match.city;
+    }
   }
 
   /* Show azienda field for company courses */
@@ -829,7 +869,6 @@ function initCourseDetailPage() {
 
   /* Form validation + submit */
   const form = document.querySelector("#bookingForm");
-  const successEl = document.querySelector("#bookingSuccess");
   if (!form) return;
 
   form.addEventListener("submit", (e) => {
@@ -857,8 +896,11 @@ function initCourseDetailPage() {
     saveIscrizione(course.id, iscData);
 
     setTimeout(() => {
-      form.hidden = true;
-      successEl.hidden = false;
+      form.reset();
+      if (fSede && defaultSede) fSede.value = defaultSede;
+      if (fCVLabel) fCVLabel.textContent = "Seleziona PDF o Word…";
+      btn.disabled = false;
+      btn.textContent = "Prenota il tuo posto";
     }, 800);
   });
 
@@ -1414,22 +1456,46 @@ function initJobDetailPage() {
     <section class="detail-section">
       <h2 class="detail-section-title">Requisiti richiesti</h2>
       <ul class="detail-topics">
-        ${requirements.map((r) => `<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>${r}</li>`).join("")}
+        ${requirements.map((r) => `<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg><span>${r}</span></li>`).join("")}
       </ul>
     </section>
 
     <section class="detail-section">
       <h2 class="detail-section-title">Cosa offriamo</h2>
       <ul class="detail-topics">
-        ${offer.map((o) => `<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>${o}</li>`).join("")}
+        ${offer.map((o) => `<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" aria-hidden="true"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg><span>${o}</span></li>`).join("")}
       </ul>
     </section>
 
     <dl class="info-dl">
-      <div class="info-dl-item"><dt>Tipo contratto</dt><dd>${job.type}</dd></div>
-      <div class="info-dl-item"><dt>Settore</dt><dd>${job.sector}</dd></div>
-      <div class="info-dl-item"><dt>Sede</dt><dd>${job.office}, ${job.city}</dd></div>
-      <div class="info-dl-item"><dt>Data pubblicazione</dt><dd>${job.posted}</dd></div>
+      <div class="info-dl-item">
+        <dt>
+          <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></span>
+          Tipo contratto
+        </dt>
+        <dd>${job.type}</dd>
+      </div>
+      <div class="info-dl-item">
+        <dt>
+          <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10h18M5 6h14M7 14h10M9 18h6"/></svg></span>
+          Settore
+        </dt>
+        <dd>${job.sector}</dd>
+      </div>
+      <div class="info-dl-item">
+        <dt>
+          <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          Sede
+        </dt>
+        <dd>${job.office}, ${job.city}</dd>
+      </div>
+      <div class="info-dl-item">
+        <dt>
+          <span class="info-dt-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+          Data pubblicazione
+        </dt>
+        <dd>${job.posted}</dd>
+      </div>
     </dl>
   `;
 
@@ -1453,7 +1519,6 @@ function initJobDetailPage() {
 
   // Form submit
   const form = document.getElementById("applicationForm");
-  const successEl = document.getElementById("applicationSuccess");
   const submitBtn = document.getElementById("applySubmitBtn");
 
   form?.addEventListener("submit", (e) => {
@@ -1500,9 +1565,12 @@ function initJobDetailPage() {
 
     saveCandidatura(job.id, data);
 
-    form.hidden = true;
-    successEl.hidden = false;
-    submitBtn.disabled = true;
+    form.reset();
+    if (cvLabel) cvLabel.textContent = "Seleziona PDF o Word…";
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Invia candidatura";
+    }
   });
 }
 
@@ -1689,6 +1757,42 @@ function initAdminPage() {
   }
 }
 
+function initMouseCarousels() {
+  const carousels = document.querySelectorAll("[data-mouse-carousel]");
+  if (!carousels.length) return;
+
+  carousels.forEach((track) => {
+    const shell = track.closest(".mouse-carousel-shell");
+    if (shell) {
+      const prevBtn = shell.querySelector("[data-carousel-prev]");
+      const nextBtn = shell.querySelector("[data-carousel-next]");
+      const step = () => Math.max(280, Math.round(track.clientWidth * 0.78));
+      const updateArrows = () => {
+        if (!prevBtn) return;
+        const atStart = track.scrollLeft <= 4;
+        prevBtn.classList.toggle("is-hidden", atStart);
+      };
+
+      if (prevBtn) {
+        prevBtn.classList.add("is-hidden");
+        prevBtn.addEventListener("click", () => {
+          track.scrollBy({ left: -step(), behavior: "smooth" });
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          track.scrollBy({ left: step(), behavior: "smooth" });
+        });
+      }
+
+      track.addEventListener("scroll", updateArrows, { passive: true });
+      window.addEventListener("resize", updateArrows);
+      updateArrows();
+    }
+  });
+}
+
 /* ─────────────────────────────────────────────
    BOOT
 ───────────────────────────────────────────── */
@@ -1702,3 +1806,4 @@ initCourseDetailPage();
 initJobDetailPage();
 initJobsPage();
 initAdminPage();
+initMouseCarousels();

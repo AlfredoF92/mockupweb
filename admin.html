@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
@@ -9,9 +9,9 @@
   </head>
   <body class="admin-wp">
 
-    <!-- ══════════════════════════════════════
+    <!-- ••••••••••••••••••••••••••••••••••••••
          SIDEBAR
-    ══════════════════════════════════════ -->
+    •••••••••••••••••••••••••••••••••••••• -->
     <aside class="wp-sidebar" id="wpSidebar">
       <div class="wp-sidebar-brand">
         <img src="assets/logo-cesvip.png" alt="CESVIP Lombardia" />
@@ -44,6 +44,13 @@
           Annunci di Lavoro
         </button>
 
+        <div class="wp-nav-group">Contenuti</div>
+
+        <button class="admin-nav-item" data-view="news">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          News
+        </button>
+
       </nav>
 
       <div class="wp-sidebar-footer">
@@ -54,9 +61,9 @@
       </div>
     </aside>
 
-    <!-- ══════════════════════════════════════
+    <!-- ••••••••••••••••••••••••••••••••••••••
          MAIN WRAPPER
-    ══════════════════════════════════════ -->
+    •••••••••••••••••••••••••••••••••••••• -->
     <div class="wp-main" id="wpMain">
 
       <!-- Top bar -->
@@ -81,21 +88,21 @@
 
     </div>
 
-    <!-- ══════════════════════════════════════
+    <!-- ••••••••••••••••••••••••••••••••••••••
          MODAL
-    ══════════════════════════════════════ -->
+    •••••••••••••••••••••••••••••••••••••• -->
     <div id="adminModal" class="admin-modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
       <div class="admin-modal-dialog">
         <div id="adminModalInner"></div>
       </div>
     </div>
 
-    <!-- ══════════════════════════════════════
+    <!-- ••••••••••••••••••••••••••••••••••••••
          SCRIPTS
-    ══════════════════════════════════════ -->
+    •••••••••••••••••••••••••••••••••••••• -->
     <script src="script.js"></script>
     <script>
-    /* ══════════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••••••••
        CESVIP ADMIN APP
        Depends on global: courses, jobs, SEDI,
          getCandidature, deleteCandidatura,
@@ -104,18 +111,19 @@
          getExtraCourses, saveExtraCourse, deleteExtraCourse,
          getAllCourses, seedIscrizioniDemo
        (all exported by script.js)
-    ══════════════════════════════════════════════ */
+    •••••••••••••••••••••••••••••••••••••••••••••• */
 
-    /* ── State ── */
+    /* ”€”€ State ”€”€ */
     let currentView = "dashboard";
     let expandedId   = null;  // expanded row in corsi/annunci tables
 
-    /* ── Routing ── */
+    /* ”€”€ Routing ”€”€ */
     const PAGE_TITLES = {
       dashboard:        "Dashboard",
       "corsi-aziendali": "Corsi Aziendali",
       "corsi-persone":   "Corsi Persone",
       "annunci-lavoro":  "Annunci di Lavoro",
+      news:             "News",
     };
 
     function navigate(view) {
@@ -139,10 +147,215 @@
         case "corsi-aziendali":   renderCorsiView(el, "aziende");   break;
         case "corsi-persone":     renderCorsiView(el, "persone");   break;
         case "annunci-lavoro":    renderAnnunciView(el);            break;
+        case "news":              renderNewsView(el);               break;
       }
     }
 
-    /* ── Utilities ── */
+    /* ••••••••••••••••••••••••••••••••••••••
+       NEWS (CMS leggero in localStorage)
+    •••••••••••••••••••••••••••••••••••••• */
+    const ADMIN_NEWS_KEY = "cesvip_admin_news_v1";
+    const DEFAULT_NEWS = [
+      {
+        id: "news-1",
+        title: "Legge 68/99: istruzioni per l'uso - corso gratuito",
+        excerpt: "Percorso dedicato alle imprese per orientarsi tra obblighi normativi, inclusione lavorativa e strumenti operativi.",
+        link: "servizi.html",
+        published: true,
+        updatedAt: "2026-04-21T10:00:00.000Z",
+      },
+      {
+        id: "news-2",
+        title: "Contributi fino a 50.000 euro per le imprese lombarde",
+        excerpt: "Nuovo bando Competenze e Innovazione con focus su requisiti e modalita di accesso.",
+        link: "servizi.html",
+        published: true,
+        updatedAt: "2026-04-21T10:05:00.000Z",
+      },
+      {
+        id: "news-3",
+        title: "M365 in 9 step: guida pratica al lavoro moderno",
+        excerpt: "Ciclo di incontri settimanali per migliorare produttivita e collaborazione in azienda.",
+        link: "servizi.html",
+        published: true,
+        updatedAt: "2026-04-21T10:10:00.000Z",
+      },
+    ];
+
+    function getAdminNews() {
+      try {
+        const raw = localStorage.getItem(ADMIN_NEWS_KEY);
+        if (!raw) {
+          localStorage.setItem(ADMIN_NEWS_KEY, JSON.stringify(DEFAULT_NEWS));
+          return [...DEFAULT_NEWS];
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error("invalid news payload");
+        return parsed;
+      } catch {
+        localStorage.setItem(ADMIN_NEWS_KEY, JSON.stringify(DEFAULT_NEWS));
+        return [...DEFAULT_NEWS];
+      }
+    }
+
+    function saveAdminNews(news) {
+      localStorage.setItem(ADMIN_NEWS_KEY, JSON.stringify(news));
+    }
+
+    function renderNewsView(el) {
+      const news = getAdminNews()
+        .slice()
+        .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+
+      el.innerHTML = `
+        <div class="wp-page-header">
+          <div>
+            <h2 class="wp-page-title">News</h2>
+            <p class="wp-page-sub">${news.length} elementi nel catalogo news</p>
+          </div>
+          <button class="admin-btn admin-btn--primary" onclick="openNewsModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nuova news
+          </button>
+        </div>
+
+        <div class="wp-card">
+          <div class="wp-table-wrap">
+            <table class="wp-table">
+              <thead>
+                <tr>
+                  <th>Titolo</th>
+                  <th>Estratto</th>
+                  <th>Stato</th>
+                  <th>Aggiornata</th>
+                  <th>Azioni</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${news.length === 0
+                  ? `<tr><td colspan="5" class="wp-td-empty">Nessuna news disponibile.</td></tr>`
+                  : news.map((n) => `
+                      <tr>
+                        <td>
+                          <div class="wp-td-name">${n.title || "Senza titolo"}</div>
+                          <div class="wp-td-sub">${n.link || "Nessun link"}</div>
+                        </td>
+                        <td class="wp-td-ellipsis">${n.excerpt || "—"}</td>
+                        <td>
+                          <span class="wp-badge ${n.published ? "wp-badge--green" : "wp-badge--outline"}">
+                            ${n.published ? "Pubblicata" : "Bozza"}
+                          </span>
+                        </td>
+                        <td class="wp-td-muted">${fmtDT(n.updatedAt || Date.now())}</td>
+                        <td class="wp-actions-cell">
+                          <button class="wp-action-btn" onclick="openNewsModal('${n.id}')">Modifica</button>
+                          <button class="wp-action-btn ${n.published ? "" : "wp-action-btn--primary"}" onclick="toggleNewsPublished('${n.id}')">
+                            ${n.published ? "Nascondi" : "Pubblica"}
+                          </button>
+                          <button class="wp-action-btn wp-action-btn--danger" onclick="deleteNewsItem('${n.id}')">Elimina</button>
+                        </td>
+                      </tr>
+                    `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openNewsModal(newsId = null) {
+      const allNews = getAdminNews();
+      const news = newsId ? allNews.find((n) => n.id === newsId) : null;
+      const isNew = !news;
+
+      const modal = document.getElementById("adminModal");
+      document.getElementById("adminModalInner").innerHTML = `
+        <div class="admin-modal-header">
+          <h3 class="admin-modal-title" id="adminModalTitle">${isNew ? "Nuova News" : "Modifica News"}</h3>
+          <button class="admin-modal-close" onclick="closeModal()" aria-label="Chiudi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <form id="newsModalForm" class="admin-modal-form" novalidate>
+          <div class="admin-form-group">
+            <label for="nTitle">Titolo <span class="req">*</span></label>
+            <input id="nTitle" type="text" value="${news?.title || ""}" placeholder="Titolo della news" required />
+            <span class="admin-field-err" id="nErrTitle"></span>
+          </div>
+          <div class="admin-form-group">
+            <label for="nExcerpt">Estratto <span class="req">*</span></label>
+            <textarea id="nExcerpt" rows="4" placeholder="Breve descrizione..." required>${news?.excerpt || ""}</textarea>
+            <span class="admin-field-err" id="nErrExcerpt"></span>
+          </div>
+          <div class="admin-form-group">
+            <label for="nLink">Link destinazione</label>
+            <input id="nLink" type="text" value="${news?.link || "servizi.html"}" placeholder="es. servizi.html" />
+          </div>
+          <div class="admin-form-group">
+            <label style="display:flex;align-items:center;gap:.5rem;">
+              <input id="nPublished" type="checkbox" ${news?.published ?? true ? "checked" : ""} />
+              Pubblicata
+            </label>
+          </div>
+          <div class="admin-modal-footer">
+            <button type="button" class="admin-btn admin-btn--ghost" onclick="closeModal()">Annulla</button>
+            <button type="submit" class="admin-btn admin-btn--primary">${isNew ? "Crea news" : "Salva modifiche"}</button>
+          </div>
+        </form>
+      `;
+
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      document.getElementById("nTitle").focus();
+
+      document.getElementById("newsModalForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("nTitle").value.trim();
+        const excerpt = document.getElementById("nExcerpt").value.trim();
+        const link = document.getElementById("nLink").value.trim() || "servizi.html";
+        const published = document.getElementById("nPublished").checked;
+
+        document.getElementById("nErrTitle").textContent = title ? "" : "Il titolo e obbligatorio.";
+        document.getElementById("nErrExcerpt").textContent = excerpt ? "" : "L'estratto e obbligatorio.";
+        if (!title || !excerpt) return;
+
+        const payload = {
+          id: news?.id || ("news-" + Date.now().toString(36)),
+          title,
+          excerpt,
+          link,
+          published,
+          updatedAt: new Date().toISOString(),
+        };
+
+        const updated = news
+          ? allNews.map((n) => (n.id === news.id ? payload : n))
+          : [payload, ...allNews];
+
+        saveAdminNews(updated);
+        closeModal();
+        renderCurrentView();
+      });
+    }
+
+    function toggleNewsPublished(newsId) {
+      const news = getAdminNews();
+      const updated = news.map((n) => n.id === newsId
+        ? { ...n, published: !n.published, updatedAt: new Date().toISOString() }
+        : n
+      );
+      saveAdminNews(updated);
+      renderCurrentView();
+    }
+
+    function deleteNewsItem(newsId) {
+      if (!confirm("Eliminare questa news?")) return;
+      const news = getAdminNews();
+      saveAdminNews(news.filter((n) => n.id !== newsId));
+      renderCurrentView();
+    }
+
+    /* ”€”€ Utilities ”€”€ */
     function fmtDate(ts) {
       return new Date(ts).toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
     }
@@ -156,9 +369,9 @@
       renderCurrentView();
     }
 
-    /* ════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••
        DASHBOARD
-    ════════════════════════════════════════ */
+    •••••••••••••••••••••••••••••••••••••••• */
     function renderDashboard(el) {
       const allIscrizioni  = getIscrizioni();
       const allCandidature = getCandidature();
@@ -275,16 +488,16 @@
       `;
     }
 
-    /* ════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••
        CORSI VIEW (Aziendali / Persone)
-    ════════════════════════════════════════ */
-    /* ── helper: build <option> list ── */
+    •••••••••••••••••••••••••••••••••••••••• */
+    /* ”€”€ helper: build <option> list ”€”€ */
     function buildOptions(values, selectedVal, allLabel) {
       return `<option value="">${allLabel}</option>` +
         values.map((v) => `<option value="${v}" ${selectedVal === v ? "selected" : ""}>${v}</option>`).join("");
     }
 
-    /* ── update results counter + reset button visibility ── */
+    /* ”€”€ update results counter + reset button visibility ”€”€ */
     function updateCorsiMeta(count, total, f, prefix) {
       const el = document.getElementById(`${prefix}ResultsCount`);
       const btn = document.getElementById(`${prefix}Reset`);
@@ -293,7 +506,7 @@
       if (btn) { btn.classList.toggle("wp-reset-btn--active", active > 0); btn.querySelector(".wp-reset-count").textContent = active > 0 ? ` (${active})` : ""; }
     }
 
-    /* ── render a pill group ── */
+    /* ”€”€ render a pill group ”€”€ */
     function pillGroup(label, icon, items, groupKey, activeVal) {
       const pills = items.map((v) =>
         `<button class="wp-pill ${activeVal === v ? "wp-pill--active" : ""}" data-group="${groupKey}" data-val="${v}">${v}</button>`
@@ -544,7 +757,7 @@
                   <td>${i.citta || "<span class='wp-muted'>—</span>"}</td>
                   <td>${i.azienda || "<span class='wp-muted'>—</span>"}</td>
                   <td>${i.sede}</td>
-                  <td>${i.cvFilename ? `<span class="wp-cv-tag" title="${i.cvFilename}">📄 CV</span>` : "<span class='wp-muted'>—</span>"}</td>
+                  <td>${i.cvFilename ? `<span class="wp-cv-tag" title="${i.cvFilename}">ðŸ“„ CV</span>` : "<span class='wp-muted'>—</span>"}</td>
                   <td class="wp-td-muted">${fmtDate(i.timestamp)}</td>
                   <td class="wp-actions-cell">
                     <button class="wp-action-btn wp-action-btn--primary" onclick="openCandidateModal('iscrizione','${courseId}','${i.id}')">
@@ -562,9 +775,9 @@
       `;
     }
 
-    /* ════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••
        ANNUNCI DI LAVORO
-    ════════════════════════════════════════ */
+    •••••••••••••••••••••••••••••••••••••••• */
     function renderAnnunciView(el) {
       const allCandidature = getCandidature();
       const totCandidature = jobs.reduce((acc, j) => acc + (allCandidature[j.id] || []).length, 0);
@@ -782,7 +995,7 @@
                   <td><a href="mailto:${c.email}" class="wp-link">${c.email}</a></td>
                   <td class="wp-td-cf">${c.codiceFiscale || "<span class='wp-muted'>—</span>"}</td>
                   <td>${c.citta || "<span class='wp-muted'>—</span>"}</td>
-                  <td>${c.cvFilename ? `<span class="wp-cv-tag" title="${c.cvFilename}">📄 CV</span>` : "<span class='wp-muted'>—</span>"}</td>
+                  <td>${c.cvFilename ? `<span class="wp-cv-tag" title="${c.cvFilename}">ðŸ“„ CV</span>` : "<span class='wp-muted'>—</span>"}</td>
                   <td>${c.sede}</td>
                   <td class="wp-td-ellipsis">${c.lettera
                     ? `<span class="wp-lettera" title="${c.lettera.replace(/"/g, "&quot;")}">${c.lettera.substring(0, 55)}${c.lettera.length > 55 ? "…" : ""}</span>`
@@ -804,9 +1017,9 @@
       `;
     }
 
-    /* ════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••
        CSV EXPORT
-    ════════════════════════════════════════ */
+    •••••••••••••••••••••••••••••••••••••••• */
     function exportCSV(id, type) {
       let rows, headers, filename;
       if (type === "iscrizioni") {
@@ -827,9 +1040,9 @@
       a.click();
     }
 
-    /* ════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••
        DELETE CONFIRMATIONS
-    ════════════════════════════════════════ */
+    •••••••••••••••••••••••••••••••••••••••• */
     function confirmDeleteIscrizione(courseId, iscId) {
       if (confirm("Eliminare questa iscrizione?")) {
         deleteIscrizione(courseId, iscId);
@@ -849,9 +1062,9 @@
       }
     }
 
-    /* ════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••
        COURSE MODAL
-    ════════════════════════════════════════ */
+    •••••••••••••••••••••••••••••••••••••••• */
     const CATS_AZIENDE = ["Sicurezza", "Apprendistato", "Risorse Umane", "Finanza Agevolata", "Compliance", "Management", "Informatica", "Comunicazione", "Altro"];
     const CATS_PERSONE = ["Orientamento", "Formazione professionale", "Informatica", "Lingue", "Salute e benessere", "Imprenditorialità", "Comunicazione", "Altro"];
     const MODES        = ["In presenza", "Online", "Presenza/Online"];
@@ -984,9 +1197,9 @@
       document.body.style.overflow = "";
     }
 
-    /* ════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••
        CANDIDATE PROFILE MODAL
-    ════════════════════════════════════════ */
+    •••••••••••••••••••••••••••••••••••••••• */
     let _candCtx = null; // { type, parentId, candId }
 
     function openCandidateModal(type, parentId, candId) {
@@ -1063,18 +1276,6 @@
             </div>
           </div>
 
-          <!-- Azienda (solo se presente) -->
-          ${person.azienda ? `
-          <div class="cand-section">
-            <h4 class="cand-section-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              Dati azienda
-            </h4>
-            <div class="cand-grid">
-              <div class="cand-field cand-field--full"><span class="cand-label">Ragione sociale</span><span class="cand-value">${person.azienda}</span></div>
-            </div>
-          </div>` : ""}
-
           <!-- Iscrizione / Candidatura -->
           <div class="cand-section">
             <h4 class="cand-section-title">
@@ -1134,7 +1335,7 @@
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
                 Salva note
               </button>
-              <span id="noteSavedMsg" class="cand-save-msg" hidden>✓ Salvato</span>
+              <span id="noteSavedMsg" class="cand-save-msg" hidden>œ“ Salvato</span>
             </div>
           </div>
 
@@ -1161,9 +1362,9 @@
       alert(`File: ${filename}\n\nIn ambiente demo i file non sono disponibili per il download.\nIn produzione questo pulsante scaricherebbe il CV allegato dal server.`);
     }
 
-    /* ════════════════════════════════════════
+    /* ••••••••••••••••••••••••••••••••••••••••
        INIT
-    ════════════════════════════════════════ */
+    •••••••••••••••••••••••••••••••••••••••• */
     document.addEventListener("DOMContentLoaded", () => {
 
       /* nav */
@@ -1196,7 +1397,7 @@
       const ts = document.getElementById("adminTimestamp");
       if (ts) ts.textContent = new Date().toLocaleDateString("it-IT", { weekday: "short", day: "2-digit", month: "long", year: "numeric" });
 
-      /* ── Auto-seed (or refresh if data lacks new fields like codiceFiscale) ── */
+      /* ”€”€ Auto-seed (or refresh if data lacks new fields like codiceFiscale) ”€”€ */
       const iscrizioni = getIscrizioni();
       const firstIsc   = Object.values(iscrizioni)[0]?.[0];
       if (!firstIsc || !firstIsc.codiceFiscale) seedIscrizioniDemo();
@@ -1208,3 +1409,7 @@
 
   </body>
 </html>
+
+
+
+

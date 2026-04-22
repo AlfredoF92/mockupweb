@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
@@ -9,7 +9,7 @@
   </head>
   <body>
 
-    <!-- ══════════════ HEADER ══════════════ -->
+    <!-- •••••••••••••• HEADER •••••••••••••• -->
     <header class="site-header">
       <div class="container nav-wrap">
         <a class="brand" href="index.html" aria-label="CESVIP Lombardia — Home">
@@ -29,9 +29,11 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
             Trova lavoro
           </a>
-          <a href="#chi-siamo">Chi siamo</a>
+          <a href="servizi.html">Servizi</a>
+          <a href="chi-siamo.html">Chi siamo</a>
           <a href="#sedi">Sedi</a>
-          <a href="#contatti">Contatti</a>
+          <a href="#news">News</a>
+          <a href="contatti.html">Contatti</a>
         </nav>
         <button class="nav-burger" aria-label="Apri menu" aria-expanded="false" aria-controls="main-nav">
           <span></span><span></span><span></span>
@@ -41,7 +43,7 @@
 
     <main>
 
-      <!-- ══════════════ HERO ══════════════ -->
+      <!-- •••••••••••••• HERO •••••••••••••• -->
       <section class="hero" id="home" aria-label="Presentazione CESVIP Lombardia">
         <div class="hero-decoration" aria-hidden="true">
           <div class="hero-circle hero-circle--1"></div>
@@ -87,7 +89,7 @@
         </div>
       </section>
 
-      <!-- ══════════════ CHI SIAMO ══════════════ -->
+      <!-- •••••••••••••• CHI SIAMO •••••••••••••• -->
       <section id="chi-siamo" class="about-section" aria-labelledby="about-title">
         <div class="container">
           <div class="section-label">
@@ -146,7 +148,95 @@
         </div>
       </section>
 
-      <!-- ══════════════ NUMERI ══════════════ -->
+      <section class="home-services-carousel-section" aria-labelledby="home-services-carousel-title">
+        <div class="container">
+          <div class="section-label section-label--light">
+            <span class="section-label-line"></span>
+            Tutti i servizi
+          </div>
+          <h2 id="home-services-carousel-title">I nostri servizi</h2>
+          <p class="news-intro">Usa le frecce per scorrere i servizi e scoprire tutte le aree.</p>
+
+          <div class="mouse-carousel-shell">
+            <div class="carousel-top-controls">
+              <button class="carousel-arrow carousel-arrow--prev" type="button" aria-label="Scorri servizi a sinistra" data-carousel-prev>
+                &#10094;
+              </button>
+              <button class="carousel-arrow carousel-arrow--next" type="button" aria-label="Scorri servizi a destra" data-carousel-next>
+                &#10095;
+              </button>
+            </div>
+            <div class="mouse-carousel-track" data-mouse-carousel>
+            <a class="carousel-service-card" href="courses-aziende.html">
+              <img src="assets/5.png" alt="Corsi aziende" class="carousel-service-image" />
+              <div class="carousel-service-content">
+                <h3>Corsi Aziende</h3>
+                <p>Percorsi su misura per imprese: sicurezza, HR, apprendistato e altro.</p>
+                <span class="carousel-service-btn">Scopri di più</span>
+              </div>
+            </a>
+            <a class="carousel-service-card" href="courses-persone.html">
+              <img src="assets/6.png" alt="Corsi persone" class="carousel-service-image" />
+              <div class="carousel-service-content">
+                <h3>Corsi Persone</h3>
+                <p>Formazione per crescita professionale, competenze digitali e occupazione.</p>
+                <span class="carousel-service-btn">Scopri di più</span>
+              </div>
+            </a>
+            <a class="carousel-service-card" href="trova-lavoro.html">
+              <img src="assets/7.png" alt="Trova lavoro" class="carousel-service-image" />
+              <div class="carousel-service-content">
+                <h3>Trova Lavoro</h3>
+                <p>Offerte attive e candidatura online in pochi passaggi.</p>
+                <span class="carousel-service-btn">Scopri di più</span>
+              </div>
+            </a>
+            <a class="carousel-service-card" href="orientamento-sviluppo-carriera.html">
+              <img src="assets/1.png" alt="Orientamento e sviluppo di carriera" class="carousel-service-image" />
+              <div class="carousel-service-content">
+                <h3>Orientamento e sviluppo di carriera</h3>
+                <p>Servizi gratuiti GOL e Dote Unica Lavoro per ricerca attiva e inserimento.</p>
+                <span class="carousel-service-btn">Scopri di più</span>
+              </div>
+            </a>
+            <a class="carousel-service-card" href="certificazione-competenze.html">
+              <img src="assets/2.png" alt="Certificazione competenze" class="carousel-service-image" />
+              <div class="carousel-service-content">
+                <h3>Certificazione Competenze</h3>
+                <p>Percorso individuale per valorizzare le competenze acquisite sul campo.</p>
+                <span class="carousel-service-btn">Scopri di più</span>
+              </div>
+            </a>
+            <a class="carousel-service-card" href="facilitazione-digitale.html">
+              <img src="assets/3.png" alt="Facilitazione digitale" class="carousel-service-image" />
+              <div class="carousel-service-content">
+                <h3>Facilitazione Digitale</h3>
+                <p>Supporto pratico e gratuito per utilizzare servizi e strumenti digitali.</p>
+                <span class="carousel-service-btn">Scopri di più</span>
+              </div>
+            </a>
+            <a class="carousel-service-card" href="laic.html">
+              <img src="assets/4.png" alt="Progetto LAIC" class="carousel-service-image" />
+              <div class="carousel-service-content">
+                <h3>Progetto LAIC</h3>
+                <p>Lavoro, integrazione e cittadinanza: formazione e accompagnamento.</p>
+                <span class="carousel-service-btn">Scopri di più</span>
+              </div>
+            </a>
+            <a class="carousel-service-card" href="#news">
+              <img src="assets/8.png" alt="Sezione news" class="carousel-service-image" />
+              <div class="carousel-service-content">
+                <h3>Sezione News</h3>
+                <p>Aggiornamenti su iniziative, bandi, progetti e novita dal territorio.</p>
+                <span class="carousel-service-btn">Scopri di più</span>
+              </div>
+            </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- •••••••••••••• NUMERI •••••••••••••• -->
       <section class="numbers-section" aria-labelledby="numbers-title">
         <div class="container">
           <div class="section-label section-label--light">
@@ -183,7 +273,7 @@
         </div>
       </section>
 
-      <!-- ══════════════ SERVIZI ══════════════ -->
+      <!-- •••••••••••••• SERVIZI •••••••••••••• -->
       <section class="services-section" aria-labelledby="services-title">
         <div class="container">
           <div class="section-label">
@@ -296,7 +386,7 @@
         </div>
       </section>
 
-      <!-- ══════════════ QUALITÀ ══════════════ -->
+      <!-- •••••••••••••• QUALITÀ •••••••••••••• -->
       <section id="qualita" class="quality-section" aria-labelledby="quality-title">
         <div class="container quality-inner">
           <div class="quality-text">
@@ -349,7 +439,7 @@
         </div>
       </section>
 
-      <!-- ══════════════ SEDI ══════════════ -->
+      <!-- •••••••••••••• SEDI •••••••••••••• -->
       <section id="sedi" class="sedi-section" aria-labelledby="sedi-title">
         <div class="container">
           <div class="section-label">
@@ -410,7 +500,70 @@
         </div>
       </section>
 
-      <!-- ══════════════ CTA BANNER ══════════════ -->
+      <!-- •••••••••••••• NEWS •••••••••••••• -->
+      <section id="news" class="news-section" aria-labelledby="news-title">
+        <div class="container">
+          <div class="section-label">
+            <span class="section-label-line"></span>
+            News
+          </div>
+          <h2 id="news-title">Ultime notizie e aggiornamenti</h2>
+          <p class="news-intro">Una selezione di comunicazioni recenti su corsi, bandi e opportunita dal territorio.</p>
+
+          <div class="news-grid">
+            <article class="news-card">
+              <div class="news-image-placeholder" aria-hidden="true"></div>
+              <div class="news-content">
+                <h3>Legge 68/99: istruzioni per l'uso - corso gratuito</h3>
+                <p>Percorso dedicato alle imprese per orientarsi tra obblighi normativi, inclusione lavorativa e strumenti operativi per gestire correttamente l'inserimento delle persone con disabilita.</p>
+                <a href="servizi.html" class="news-btn">Scopri di piu</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="news-image-placeholder" aria-hidden="true"></div>
+              <div class="news-content">
+                <h3>Contributi fino a 50.000 euro per le imprese lombarde</h3>
+                <p>Nuovo bando Competenze e Innovazione: webinar informativo con focus su requisiti, criteri di accesso, spese ammissibili e modalita per presentare correttamente la domanda.</p>
+                <a href="servizi.html" class="news-btn">Scopri di piu</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="news-image-placeholder" aria-hidden="true"></div>
+              <div class="news-content">
+                <h3>M365 in 9 step: guida pratica al lavoro moderno</h3>
+                <p>Ciclo di incontri settimanali per migliorare produttivita, collaborazione e organizzazione del lavoro con strumenti digitali concreti, subito applicabili in azienda e nella vita professionale.</p>
+                <a href="servizi.html" class="news-btn">Scopri di piu</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="news-image-placeholder" aria-hidden="true"></div>
+              <div class="news-content">
+                <h3>Corsi online gratuiti: calendario aprile-luglio</h3>
+                <p>Programmazione aggiornata dei corsi finanziati GOL con percorsi mirati alle competenze piu richieste dal mercato del lavoro, con attenzione a digitale, servizi e aggiornamento professionale.</p>
+                <a href="servizi.html" class="news-btn">Scopri di piu</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="news-image-placeholder" aria-hidden="true"></div>
+              <div class="news-content">
+                <h3>Sicurezza sul lavoro: webinar in partenza</h3>
+                <p>Sessioni formative per lavoratori e aziende su prevenzione dei rischi, aggiornamenti normativi e buone pratiche operative per migliorare la sicurezza in ogni contesto lavorativo.</p>
+                <a href="servizi.html" class="news-btn">Scopri di piu</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="news-image-placeholder" aria-hidden="true"></div>
+              <div class="news-content">
+                <h3>Voucher formativi 2026: focus su digitale e AI</h3>
+                <p>Opportunita regionali per finanziare corsi professionalizzanti su digitale e innovazione, con percorsi pensati per rafforzare occupabilita e competitivita delle imprese.</p>
+                <a href="servizi.html" class="news-btn">Scopri di piu</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- •••••••••••••• CTA BANNER •••••••••••••• -->
       <section id="contatti" class="cta-banner" aria-labelledby="cta-title">
         <div class="container cta-inner">
           <div class="cta-text">
@@ -428,7 +581,7 @@
 
     </main>
 
-    <!-- ══════════════ FOOTER ══════════════ -->
+    <!-- •••••••••••••• FOOTER •••••••••••••• -->
     <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
@@ -445,10 +598,12 @@
         </nav>
         <nav class="footer-nav" aria-label="Informazioni">
           <h4>Informazioni</h4>
-          <a href="#chi-siamo">Chi siamo</a>
+          <a href="servizi.html">Servizi</a>
+          <a href="chi-siamo.html">Chi siamo</a>
           <a href="#qualita">Qualità</a>
           <a href="#sedi">Le nostre sedi</a>
-          <a href="#contatti">Contattaci</a>
+          <a href="contatti.html">Contattaci</a>
+          <a href="admin.html">Area amministratore</a>
         </nav>
       </div>
       <div class="container footer-bottom">
@@ -459,3 +614,10 @@
     <script src="script.js"></script>
   </body>
 </html>
+
+
+
+
+
+
+
